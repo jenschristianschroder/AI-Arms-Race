@@ -1,0 +1,8 @@
+{
+  "name": "line-goes-up",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/economy.test.mjs"
+  }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f6f3e8">
+    <title>Line Goes Up</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header>
+      <div class="top wrap"><a class="brand" href="./"><span class="logo"><img id="brandArt" alt=""></span><span id="brand"></span></a>
+        <nav aria-label="Game controls">
+          <button id="guide"><i data-icon="book"></i><span>Field guide</span>
+          </button>
+          <button id="sound" aria-label="Turn sound on" aria-pressed="false"></button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1 id="title"></h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="online"><b></b> SYSTEM ONLINE
+        </div>
+      </div>
+      <section class="console" aria-label="Game dashboard">
+        <div class="lab frame">
+          <div class="bar"><strong><i data-icon="cam"></i><span id="feed"></span></strong><span class="live"><b></b> LIVE</span>
+          </div>
+          <div class="scene" id="scene"><img id="sceneArt" alt=""><span class="cam" id="camera"></span>
+          </div>
+        </div>
+        <div class="panel frame">
+          <div class="scoreLabel"><i data-icon="chip"></i><span id="resource"></span>
+          </div>
+          <div class="scoreRow"><strong id="score">0</strong><span class="unit"></span>
+            <canvas aria-hidden="true" id="spark" width="93" height="32"></canvas>
+          </div>
+          <div class="stats">
+            <div><span>Per second</span><strong id="idle"></strong>
+            </div>
+            <div><span>Per tap</span><strong id="power"></strong>
+            </div>
+          </div>
+          <div id="board" class="board"></div>
+          <button id="train"><i data-icon="bolt"></i><span></span><i data-icon="arrow"></i>
+          </button>
+        </div>
+      </section>
+      <div class="wire"><strong><i data-icon="broadcast"></i> NEWSWIRE</strong><span id="news"></span>
+        <button id="nextNews" aria-label="Next headline"><i data-icon="chev"></i>
+        </button>
+      </div>
+      <section>
+        <div class="sectionHead">
+          <h2><i data-icon="shop"></i>Upgrade shop
+          </h2><span class="line"></span><span class="paths">3 PATHS</span>
+        </div>
+        <div id="shop"></div>
+      </section>
+      <section class="track" aria-label="Milestone progress"><span class="trackIcon"><i data-icon="flag"></i></span>
+        <div class="trackContent">
+          <div class="trackText"><strong id="nextGoal"></strong><span id="goalValue"></span>
+          </div>
+          <progress id="progress"></progress>
+        </div>
+      </section>
+      <div class="foot"><span id="save"><b></b> Autosave active</span>
+        <button id="records"><i data-icon="trophy"></i> Milestones <span id="goalCount"></span><i data-icon="chev"></i>
+        </button>
+      </div>
+    </main>
+    <dialog id="dialog" aria-labelledby="dlgTitle">
+      <div class="dlgTop">
+        <h2 id="dlgTitle"></h2>
+        <button id="close" aria-label="Close dialog">×
+        </button>
+      </div>
+      <div id="dlgBody"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
