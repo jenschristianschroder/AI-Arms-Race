@@ -1,6 +1,6 @@
 // The engine knows only numeric effects and stable IDs. Times are milliseconds.
 export const rules = {
-  baseTap: 1, offlineHours: 8, focusThreshold: 100,
+  baseTap: 1, bonusInterval: 25, bonusTaps: 5, bonusSeconds: 10, offlineHours: 8, focusThreshold: 100,
   paths: [
     { id: 'a', effect: 'idle', amount: 1, price: 10, growth: 1.28 },
     { id: 'b', effect: 'tap', amount: 2, price: 15, growth: 1.35 },
@@ -32,7 +32,14 @@ export function settle(s, now = Date.now()) {
   credit(s, earned); s.last = now; return earned;
 }
 export function train(s, now = Date.now()) {
-  settle(s, now); const value = rates(s).tap; credit(s, value); s.taps++; return value;
+  settle(s, now);
+  const rate = rates(s);
+  s.taps++;
+  const bonus = s.taps % rules.bonusInterval === 0
+    ? rate.tap * rules.bonusTaps + rate.idle * rules.bonusSeconds : 0;
+  const value = rate.tap + bonus;
+  credit(s, value);
+  return value;
 }
 export const cost = (s, p) => Math.ceil(p.price * p.growth ** s.levels[p.id]);
 export function buy(s, p, now = Date.now()) {

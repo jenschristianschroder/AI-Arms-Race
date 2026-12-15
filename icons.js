@@ -1,4 +1,5 @@
 const lines = {
+  expand: 'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',
   book: 'M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3z M12 6v14',
   cam: 'M2 7h13v11H2z M15 10l6-3v11l-6-3',
   chip: 'M6 6h12v12H6z M9 2v4m5-4v4M9 18v4m5-4v4M2 9h4m-4 5h4m12-5h4m-4 5h4 M10 10h4v4h-4z',
