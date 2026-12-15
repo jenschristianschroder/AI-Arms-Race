@@ -1,4 +1,4 @@
-import theme from './theme.js';
+import theme, { games } from './theme.js';
 import { rules, restore, rates, settle, train, cost, buy } from './economy.js';
 import { icon } from './icons.js';
 
@@ -67,6 +67,7 @@ function updateSound() {
   $('sound').setAttribute('aria-pressed',String(state.sound));
   $('sound').setAttribute('aria-label',state.sound ? 'Turn sound off' : 'Turn sound on');
 }
+document.querySelector('meta[name="theme-color"]').content = theme.palette.bg;
 document.title = theme.brand + ' · ' + theme.title;
 for (const [id,value] of Object.entries({brand:theme.brand, title:theme.title, subtitle:theme.subtitle,camera:theme.camera,resource:theme.resource})) set(id,value);
 document.querySelector('.unit').textContent = unit;
@@ -226,10 +227,34 @@ function ledger(secrets=false) {
   }
 }
 $('records').onclick = () => ledger();
+$('games').onclick = () => {
+  show('Switch game');
+  for (const game of games) {
+    const link = document.createElement('a');
+    const url = new URL(location.href);
+    url.searchParams.set('theme', game.id);
+    link.href = url.href;
+    link.className = 'gameChoice';
+    if (game.id === theme.id) link.setAttribute('aria-current', 'page');
+    const image = new Image();
+    image.src = game.hero;
+    image.alt = '';
+    const name = document.createElement('strong');
+    name.textContent = game.title;
+    const label = document.createElement('span');
+    label.textContent = game.id === theme.id ? 'Playing' : 'Play →';
+    link.append(image, name, label);
+    $('dlgBody').append(link);
+  }
+  const note = document.createElement('p');
+  note.className = 'switchNote';
+  note.textContent = 'Each game keeps its own progress on this device.';
+  $('dlgBody').append(note);
+};
 $('guide').onclick = () => {
   show('Field guide');
   const intro=document.createElement('p'); intro.textContent=theme.manual;
-  $('dlgBody').append(intro,entry(theme.bonus,'Every '+rules.bonusInterval+' training runs, the board awards an extra '+rules.bonusTaps+' taps and '+rules.bonusSeconds+' seconds of production.'),entry('Away earnings','Your upgrades keep earning for up to '+rules.offlineHours+' hours while the game is closed.'),entry('Lab secrets','Explore the lab feed. Field records keep clues and discoveries.'));
+  $('dlgBody').append(intro,entry(theme.bonus,'Every '+rules.bonusInterval+' '+theme.bonusAction+', earn an extra '+rules.bonusTaps+' taps and '+rules.bonusSeconds+' seconds of production.'),entry('Away earnings','Your upgrades keep earning for up to '+rules.offlineHours+' hours while the game is closed.'),entry(theme.lab,theme.sceneHint+' Field records keep your clues and discoveries.'));
 };
 $('close').onclick = () => $('dialog').close();
 $('dialog').onclick = e => { if(e.target === $('dialog')) { const rect=$('dialog').getBoundingClientRect(); if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom) $('dialog').close(); } };
@@ -237,10 +262,10 @@ $('labButton').onclick = () => {
   show(theme.lab);
   $('dlgBody').append(scene);
   const clue = document.createElement('p');
-  clue.textContent = 'Inspect the lab to discover its secrets.';
+  clue.textContent = theme.sceneHint;
   $('dlgBody').append(clue);
 };
 render(); transaction();
-if (away>60000 && backPay>=1) tell('Welcome back. Your lab earned '+format(Math.floor(backPay))+' '+unit+' while you were away.');
+if (away>60000 && backPay>=1) tell('Welcome back. You earned '+format(Math.floor(backPay))+' '+unit+' while you were away.');
 setInterval(()=>{if(!document.hidden) transaction();},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)transaction();});
