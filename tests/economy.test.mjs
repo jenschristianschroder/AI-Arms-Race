@@ -49,3 +49,13 @@ test('restoring progress caps offline earnings and retains discoveries', () => {
   assert.deepEqual(resumed.seen, ['robot']);
   assert.equal(settle(resumed, now), 0);
 });
+
+test('a demo rewards each block of 25 training runs exactly once across reloads', () => {
+  const state = restore(null, 0);
+  state.levels.a = 1;
+  for (let i = 1; i < rules.bonusInterval; i++) assert.equal(train(state, 0), 1);
+  const resumed = restore(JSON.parse(JSON.stringify(state)), 0);
+  assert.equal(train(resumed, 0), 1 + rules.bonusTaps + rules.bonusSeconds);
+  assert.equal(train(resumed, 0), 1);
+  assert.equal(resumed.balance, resumed.total);
+});
