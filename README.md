@@ -20,7 +20,9 @@ From the repository root, run `python3 -m http.server 3000` and open <http://loc
 
 ## GitHub Pages
 
-In the repository’s **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. GitHub displays the published URL when deployment finishes. Every game asset uses a relative URL, so the same files work at a project subpath or a custom domain.
+The publishing source in **Settings → Pages** is **GitHub Actions**. The [Pages workflow](.github/workflows/pages.yml) tests and packages both games on pull requests. A push to `main` publishes the tested artifact. To redeploy manually, open **Actions → Deploy game to GitHub Pages → Run workflow** and select `main`.
+
+[Play Number Must Go Up on GitHub Pages](https://jenschristianschroder.github.io/AI-Arms-Race/)
 
 ## Create another theme
 
