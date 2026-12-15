@@ -9,6 +9,8 @@ export default {
     b: { prop: 'themes/ai/prop-b.png', category: 'Data', name: 'Data Scraper', color: '#c2a2ff', pale: '#29233a', art: 'themes/ai/scraper.webp', joke: 'The internet is just a dataset with opinions.' },
     c: { prop: 'themes/ai/prop-c.png', category: 'Hype', name: 'Hype Machine', color: '#ffb65c', pale: '#30261e', art: 'themes/ai/megaphone.webp', joke: 'Announce a breakthrough. Figure out what it is later.' }
   },
+  sceneHint: 'Inspect the lab to discover its secrets.',
+  bonusAction: 'training runs',
   bonus: 'Demo day',
   news: [
     'Local startup achieves AGI in a slide deck.',

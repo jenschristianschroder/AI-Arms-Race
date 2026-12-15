@@ -1,4 +1,5 @@
 const lines = {
+  games: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   expand: 'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',
   book: 'M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3z M12 6v14',
   cam: 'M2 7h13v11H2z M15 10l6-3v11l-6-3',
